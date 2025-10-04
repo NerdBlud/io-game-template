@@ -1,0 +1,27 @@
+{
+  "name": "io-game-template",
+  "version": "1.0.0",
+  "description": "A base template for building real-time .io games with Node.js and WebSockets",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "nodemon server/index.js",
+    "build-client": "echo 'Add client build steps here (e.g., Webpack/Parcel)'"
+  },
+  "keywords": [
+    "io",
+    "game",
+    "template",
+    "realtime",
+    "websocket"
+  ],
+  "author": "Nerdblud",
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.16.0",      
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.3"
+  }
+}
