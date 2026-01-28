@@ -20,8 +20,8 @@ A minimal, real-time `.io` game template using Node.js and WebSockets, designed 
 ## Installation
 
 ```bash
-git clone https://github.com/nerdblud/io-game-template.git
-cd io-game-template
+git clone https://github.com/nerdblud/IoGameTemplate.git
+cd IoGameTemplate
 npm install
 npm run dev
 ````
