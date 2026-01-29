@@ -1,19 +1,20 @@
-# 🕹️ .io Game Template by nerdblud
+# .io Game Template by nerdblud
 
-A minimal, real-time `.io` game template using Node.js and WebSockets, designed for developers to quickly build multiplayer games. 🚀
+A minimal real-time .io-style game template built with Node.js and WebSockets. This project is designed to help developers quickly prototype and build multiplayer browser games with a scalable and modular architecture.
 
 ---
 
 ## Features
-- ⚡ Real-time multiplayer with WebSockets
-- 🧩 Entity-Component-System (ECS) architecture
-- 🟢 Player movement & physics
-- ⭐ Collectibles & collision detection
-- 🖌️ Basic client with HTML5 Canvas rendering
-- 📊 Simple HUD and leaderboard UI
-- 🔧 Modular and ready for extension
-- 🏗️ Multiple rooms support
-- 💡 Easy to extend for new gameplay mechanics
+
+* Real-time multiplayer using WebSockets
+* Entity-Component-System (ECS) architecture
+* Player movement and basic physics
+* Collectibles and collision detection
+* HTML5 Canvas client renderer
+* Simple HUD and leaderboard interface
+* Modular server and client structure
+* Support for multiple game rooms
+* Designed for easy extension and customization
 
 ---
 
@@ -24,18 +25,21 @@ git clone https://github.com/nerdblud/IoGameTemplate.git
 cd IoGameTemplate
 npm install
 npm run dev
-````
+```
 
-1. Start the **server**:
+1. Start the server:
 
 ```bash
 npm run dev
 ```
 
-2. Open the **client** in your browser:
-   `client/index.html` 🖥️
+2. Open the client in your browser:
 
-3. Multiple browsers/tabs can connect to test multiplayer behavior.
+```
+client/index.html
+```
+
+3. Open multiple browser tabs or windows to test multiplayer behavior.
 
 ---
 
@@ -43,24 +47,24 @@ npm run dev
 
 ### Controls
 
-* **W / ↑** → Move up
-* **S / ↓** → Move down
-* **A / ←** → Move left
-* **D / →** → Move right
+* W / Up Arrow — Move up
+* S / Down Arrow — Move down
+* A / Left Arrow — Move left
+* D / Right Arrow — Move right
 
 ### Game Flow
 
-1. Player connects to the server → server creates or joins a room
-2. Player entity is spawned in the room
-3. Server spawns collectibles for players to collect
-4. PhysicsSystem updates player positions every tick
-5. CollisionSystem checks for collectible pickup → updates score
-6. Server broadcasts **STATE_UPDATE** to all players
-7. Client renders players and collectibles in real-time
+1. Player connects to the server and is assigned to a room
+2. A player entity is created and spawned
+3. Server spawns collectibles
+4. Physics system updates player positions each tick
+5. Collision system detects collectible pickups and updates scores
+6. Server broadcasts state updates to all connected clients
+7. Client renders players and collectibles in real time
 
 ---
 
-## Example `STATE_UPDATE` Packet
+## Example STATE_UPDATE Packet
 
 ```json
 {
@@ -78,7 +82,7 @@ npm run dev
 
 ```
 io-game-template/
-├── server/          # Game server & systems
+├── server/          # Game server and systems
 │   ├── index.js
 │   ├── GameServer.js
 │   ├── RoomManager.js
@@ -91,7 +95,7 @@ io-game-template/
 │   └── utils/
 │       ├── Logger.js
 │       └── Config.js
-├── client/          # Front-end client & UI
+├── client/          # Front-end client and UI
 │   ├── index.html
 │   ├── GameClient.js
 │   ├── Renderer.js
@@ -99,7 +103,7 @@ io-game-template/
 │   └── ui/
 │       ├── HUD.js
 │       └── Leaderboard.js
-├── shared/          # Shared constants, packets, components
+├── shared/          # Shared constants, packets, and components
 │   ├── Constants.js
 │   ├── Packets.js
 │   └── Components.js
@@ -115,29 +119,29 @@ io-game-template/
 
 ### Adding a New System
 
-1. Create a new system file in `server/systems/`, e.g., `PowerUpSystem.js`
+1. Create a new system file in `server/systems/` (for example, `PowerUpSystem.js`)
 2. Implement an `update(entities, players)` method
-3. Import and call it in `GameServer.js` inside the `update()` loop
+3. Import and register the system in `GameServer.js` inside the main update loop
 
 ### Adding a New Component
 
-1. Add a class in `shared/Components.js` extending `Component`
-2. Attach it to entities in `SpawnSystem` or when player joins
-3. Update relevant systems to handle the new component
+1. Add a new class in `shared/Components.js` extending the base Component
+2. Attach the component to entities in `SpawnSystem` or on player join
+3. Update relevant systems to process the new component
 
 ### Adding Client UI
 
 1. Create a new module in `client/ui/`
-2. Render it in `GameClient.js` each frame
-3. Update via server packets as needed
+2. Render the UI component in `GameClient.js`
+3. Update it using server packets as needed
 
 ---
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) 📝
+See `CONTRIBUTING.md` for contribution guidelines.
 
-* Report issues with clear steps
+* Report issues with clear reproduction steps
 * Submit pull requests for bug fixes or new features
 * Keep code modular, documented, and readable
 
@@ -145,5 +149,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) 📝
 
 ## License
 
-[MIT License](LICENSE.md)
+This project is licensed under the MIT License.
+See the LICENSE file for details.
 
+---
